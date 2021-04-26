@@ -47,45 +47,45 @@ And, as expected, a good puzzle will force the puzzle solver, in finding the sol
 
 If you have 3 Attributes, it is possible to make 3 unique Attribute pairings (which, as we've seen above, implies an Attribute-Attribute Truth Table of Property Relationships).  Let's say you have **A**, **B**, and **C** Attributes, and the Truth Tables for them are therefore **A-B**, **B-C**, and **C-A**.  Pick (arbitrarily) one of these Attributes to be what we might call the "common Attribute".
 
-In our case, let's allow Attribute **A** to be our 'common' Attribute.  Note that two of the Attribute Relationships have A as part of them: **A-B** and **C-A**.  The remaining two Attributes, **B** & **C**, form their own relationship, **B-C**.
+In our case, let's allow Attribute **A** to be our 'common' Attribute.  Note that two of the Attribute Relationships have **A** as part of them: **A-B** and **C-A**.  The remaining two Attributes, **B** & **C**, form their own relationship, **B-C**.
 
 From this an inference can be made: We first examine the Truth Table for **B-C**, and find all the 'Matched' Property Relationships it has (the ones that we have determined by this point).  For notational purposes, let **A[i]** denote "the i'th Property of Attribute **A**", and therefore **A[i]-B[j]** denotes "the Property Relationship between **A[i]** and **B[j]**". 
 
-Then we can say that there exists a set of **(i,j)** such that **B[i]-C[j]** are all `Matched` Property Relationships for Attributes **B** & **C**.  (E.g., if **B**=`Nationality` & **C**=`Pet`, and **i**=`Norwegian` & **j**=`Zebra`, then this is `Matched` -- we will need this **i,j** for the next step.)
+Then we can say that there exists a set of **(i,j)** such that **B[i]-C[j]** are all `Matched` Property Relationships for Attributes **B** & **C**.  (E.g., if **B**=`Nationality` & **C**=`Pet`, and **i**=`Norwegian` & **j**=`Zebra`, then this is `Matched` -- we will need this **(i,j)** for the next step.)
 
 It turns out (and you can do some pencil & paper work to verify it for yourself) that if **B[i]-C[j]** is a `Matched` relationship, then the following _must_ hold:
-```
-for k=1..N (where N=the number of Properties per Attribute in the puzzle),
-A[k]-B[i] == C[j]-A[k]
-```
+
+for **k**=**1..N** (where **N** = the number of Properties per Attribute in the puzzle),  
+**A[k]-B[i]** = **C[j]-A[k]**
+
 for which, as you are solving the puzzle, you have several cases (and in the following, let the term "state" mean "the current determination of the Property Relationship"):
 
-1. The state of A[k]-B[i] equals the state of C[j]-A[k],
-2. Both states are known ('Matched' or 'Excluded') but are NOT equal, 
-3. Either one state, but not both, are 'Unknown'.
+1. The state of **A[k]-B[i]** equals the state of **C[j]-A[k]**,
+2. Both states are known (`Matched` or `Excluded`) but are NOT equal, 
+3. Either one state, but not both, are `Unknown`.
 
-For case 1, there's nothing you can conclude, and therefore nothing to do.  For case 2, you have found (or you created) an inconsistency.  For case 3, you have inferred something: You can change the value of the one 'Unknown' state to match the state of the known Property Relationship.  (I.e., you've generated new information.)
+For case **1**, there's nothing you can conclude, and therefore nothing to do.  For case **2**, you have found (or you created) an inconsistency.  For case **3**, you have inferred something: You can change the value of the one `Unknown` state to match the state of the known Property Relationship.  (I.e., you've generated new information.)
 
 ### Solving the Puzzles
 
 All of the above suggests an overall strategy to take to solve these puzzles:
 
 - Assemble a set of Attribute Relationship Truth Tables,
-- Use the given 'rules' to mark 'Matched' and 'Excluded' where they indicate,
+- Use the given 'rules' to mark `Matched` and `Excluded` where they indicate,
 - Iterate:
     - Examine each TT to deduce exclusions implied by matches,
-    - Examine each TT to deduce matches implied by N-1 exclusions, 
+    - Examine each TT to deduce matches implied by **N-1** exclusions, 
     - Examine each "Trio of Relationships" to make inferences.
 
-You need to do one more thing: Decide when you're done iterating.  Therefore, each time you make a deduction or inference that allows you to "add information to an Attribute Relationship Truth Table" -- by changing an 'Unknown' state to 'Matched' or 'Excluded' state, you set a boolean for that Truth Table, such as 'isModified: true'.
+You need to do one more thing: decide when you're done iterating.  Therefore, each time you make a deduction or inference that allows you to "add information to an Attribute Relationship Truth Table" -- by changing an `Unknown` state to `Matched` or `Excluded` state -- you set a boolean for that Truth Table, such as `isModified: true`.
 
 So you make one iteration pass through all Truth Tables and Trios of TTs, then check if any modifications were made.  If so, then it's likely that there are new opportunities to make additional deductions and inferences with the new information that was added, so loop and perform another iteration.  When you reach the point where no modifications were made, you're done iterating.
 
-Finally, when there are no more 'Unknowns' in any of the matrices, the puzzle is solved. 
+Finally, when there are no more `Unknowns` in any of the matrices, the puzzle is solved. 
 
 ### Additional Considerations
 
-It turns out that for more difficult logic puzzles, there will still be some Unknowns remaining after the above strategies are applied.  This is because additional, and more sophisticated, analysis algorithms are required.
+It turns out that for more difficult logic puzzles, there will still be some `Unknowns` remaining after the above strategies are applied.  This is because additional, and more sophisticated, analysis algorithms are required.
 
 The Zebra Puzzle is made more difficult by not only having 6 Attributes and 5 Properties, but also because they "throw us a curve ball": Some of the rules introduce "ordering dependencies" that are more difficult to reason with, and more difficult to work with in code.
 
